@@ -7,9 +7,13 @@ class Settings(BaseSettings):
     db_password: str = "test"
     db_host: str = "test"
     db_port: int = 5535
-    rabbitmq_url: str = "amqp://guest:guest@127.0.0.1/"
+    rabbitmq_url: str = "amqp://guest:guest@rabbitmq/"
 
     mode: bool = False
+
+    class Config:
+        case_sensitive = False
+        env_prefix = ""
 
     @property
     def database_url(self) -> str:

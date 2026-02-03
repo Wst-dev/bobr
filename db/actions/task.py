@@ -21,3 +21,7 @@ class TaskActions(Actions):
             task.result = result
             await self.commit()
         return task
+
+    async def get_task_by_id(self, id: UUID) -> Task | None:
+        task = await self.get_model(select(Task).where(Task.id == id))
+        return task
