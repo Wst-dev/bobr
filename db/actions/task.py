@@ -12,9 +12,12 @@ class TaskActions(Actions):
         new_task = await self.refresh(new_task)
         return new_task.id
 
-    async def update_task_status(self, id: UUID, status: StatusEnum) -> Task | None:
+    async def update_task_status(
+        self, id: UUID, status: StatusEnum, result: str | None = None
+    ) -> Task | None:
         task = await self.get_model(select(Task).where(Task.id == id))
         if task:
             task.status = status
+            task.result = result
             await self.commit()
         return task

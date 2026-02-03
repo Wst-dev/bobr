@@ -2,7 +2,7 @@ import asyncio
 from fastapi import FastAPI
 import uvicorn
 
-
+from queue.consumer import Consumer
 from routers import tasks_router
 from services import settings
 
@@ -20,11 +20,13 @@ async def run_api():
         reload=True if settings.mode == "test" else False,
     )
     server = uvicorn.Server(cf)
-    try:
-        await server.serve()
-    finally:
-        await server.shutdown()
+    await server.serve()
+
+
+async def main():
+    consumer = Consumer()
+    await asyncio.gather(run_api(), consumer.run())
 
 
 if __name__ == "__main__":
-    asyncio.run(run_api())
+    asyncio.run(main())
